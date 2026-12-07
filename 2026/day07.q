@@ -14,6 +14,6 @@ eq:{
  }
 (a;b:flip):flip eq'[i];
 k:key raze a
-A:flip get flip (k!count[k]#0f),/:a       //we need to solve v*A = b
+A:get'[(k!count[k]#0f),/:a]               //we need to solve v*A = b
 v:k!flip[b mmu inv[A mmu flip A] mmu A]   //least-norm solution, liner algebra, overkill??? ¯\_(ツ)_/¯
 v.X
