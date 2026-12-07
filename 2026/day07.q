@@ -15,8 +15,8 @@ eq:{
 (a;b):flip eq'[i];
 k:key raze a
 A:get'[(k!count[k]#0f),/:a]               //we need to solve b ~ A mmu v, see below
-v:k!flip[A] mmu inv[A mmu flip[A]] mmu b
-v.X
+v:flip[A] mmu inv[A mmu flip[A]] mmu b
+(k!v)`X
 
 /
                                      b ~ A mmu v                   / substiture flip[A] mmu y ~ v
