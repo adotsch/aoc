@@ -12,8 +12,15 @@ eq:{
       [(a:`$;(b:`$;c:`$):" and "vs):" is between "vs x;((a;b;c)!2 -1 -1f;0 0f)]   // 2a-b-c = 0
   ]
  }
-(a;b:flip):flip eq'[i];
+(a;b):flip eq'[i];
 k:key raze a
-A:get'[(k!count[k]#0f),/:a]               //we need to solve v*A = b
-v:k!flip[b mmu inv[A mmu flip A] mmu A]   //least-norm solution, liner algebra, overkill??? ¯\_(ツ)_/¯
+A:get'[(k!count[k]#0f),/:a]               //we need to solve b ~ A mmu v, see below
+v:k!flip[A] mmu inv[A mmu flip[A]] mmu b
 v.X
+
+/
+                                     b ~ A mmu v                   / substiture flip[A] mmu y ~ v
+                                     b ~ A mmu flip[A] mmu y       / inv[A mmu flip[A]] mmu both sides
+              inv[A mmu flip[A]] mmu b ~ y                         / flip[A] mmu            both sides
+  flip[A] mmu inv[A mmu flip[A]] mmu b ~ flip[A] mmu y ~ v 
+\
