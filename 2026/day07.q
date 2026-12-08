@@ -4,12 +4,13 @@ c:{ssr/[x;("+";" is at ";" is between ";" and ";" is ";" from ");("";":";":div[;
 {@[get;;{}]'[c'[i]];system"v"}/[];SHOVEL
 //part 2
 eq:{
-  x:ssr[x;"+";""];
-  $[x like "* is at *";
-      [(a:`$;v:get):" is at "vs x;(enlist[a]!enlist[1f];"f"$v)];                  //      a = v
-    x like "* from *";
-      [((a:`$;v:get):" is "vs;b:`$):" from "vs x;((a;b)!1 -1f;"f"$v)];            //    a-b = v
-      [(a:`$;(b:`$;c:`$):" and "vs):" is between "vs x;((a;b;c)!2 -1 -1f;0 0f)]   // 2a-b-c = 0
+  x:" " vs ssr[x;"+";""];
+  sym:`$; fs:{"f"$get x};
+  :[x;
+    (a:sym;"is";"at";v:fs);                  (enlist[a]!enlist[1f];v);  //      a = v
+    (a:sym;"is";v:fs;"from";b:sym);          ((a;b)!1 -1f;v);           //    a-b = v
+    (a:sym;"is";"between";b:sym;"and";c:sym);((a;b;c)!2 -1 -1f;0 0f);   // 2a-b-c = 0
+                                             ()
   ]
  }
 (a;b):flip eq'[i];
