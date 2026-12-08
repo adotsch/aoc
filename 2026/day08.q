@@ -1,6 +1,6 @@
 (seed;start:"J"$;len:"J"$):last'[" "vs'read0`08.txt]
 //part 1
-len # (start-1) _ x:first {(start+len)>count x 0}{[(s;n)](s,reverse n#(n-1)_s;n+1)}/(seed;1)
+len # (start-1) _ first {(start+len)>count x 0}{[(s;n)](s,reverse n#(n-1)_s;n+1)}/(seed;1)
 //part 2
 f:{n:floor 0.5+sqrt 0.25+2*x-8;n+6+div[n*n+1;2]-x}/[7<;]    //working out the seed index backwards
 seed f'[100000000000000+-1+start+til len]
