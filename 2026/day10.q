@@ -8,7 +8,7 @@ moves:{[m;x;y]
     if["#"<>m[y+1;x];r,:enlist(x;y+1)];
     r
  }
-f:{[m;s]                            //BFS from s: distance to every reachable cell
+f:{[m;s]    //BFS from s: distance to every reachable cell
     v:(`g#enlist s)!1#0;
     q:enlist s;
     n:0;
@@ -19,5 +19,5 @@ f:{[m;s]                            //BFS from s: distance to every reachable ce
     ];
     v
  }
-d:{f[x]'[loc[x;"@"]]@'loc[x;"S"]}       //distance of the k-th robot to the k-th shelter
-prd sum each d each i                   //part 1
+d:{f[x]'[loc[x;"@"]]@'loc[x;"S"]}           //distance of the k-th robot to the k-th shelter
+-1"Part 1: ",string prd sum each d each i;
