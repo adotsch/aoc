@@ -8,7 +8,7 @@ bfs:{[m;K;G]    //fewest instructions to get robots G home, keeping at most K st
     q:enlist(where r="@") G; v:(`g#q)!1#0; n:0;
     while[not t in q;
         n+:1;
-        q:distinct raze nb[;q]; q:q where null v q;                     //all moves of all states, keep the new ones
+        q:distinct[raze nb[;q]] except key v;                           //all moves of all states, keep the new ones
         if[K<count q; q:K#q iasc max each D q];                         //keep the K states closest to home
         v[q]:n
     ];
