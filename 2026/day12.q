@@ -27,8 +27,8 @@ D[" "]:4 4#INF
 xy:til[N] cross til[N-1]
 c:{sum(4*x;4*N*y;"nwes"?z)};
 dij:{[m;s]                                      //Dijkstra from s: distance to every node
-    d:@[count[m]#INF;s;:;0]; u:count[m]#1b;
-    while[INF>v:min w:?[u;d;INF]; u[k:w?v]:0b; d&:v+m k];
+    d:@[count[m]#INF;s;:;0]; u:til count m;
+    while[INF>v:min w:d u; k:u j:w?v; u _:j; d&:v+m k];
     d
  }
 f:{
